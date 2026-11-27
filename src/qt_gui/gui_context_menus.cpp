@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: Copyright 2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <QJsonDocument>
+#include <QJsonObject>
+
 #include "gui_context_menus.h"
 
 #include "background_music_player.h"
@@ -30,6 +33,38 @@
 #include <shobjidl.h>
 #include <wrl/client.h>
 #endif
+
+namespace {
+
+struct GameLogSettings {
+    bool enabled;
+    std::filesystem::path file;
+};
+
+// The emulator applies the game-specific config before it opens the log, so Log "enable" and
+// "separate" can differ from the global settings for this game.
+GameLogSettings GetGameLogSettings(const std::string& serial) {
+    bool enabled = EmulatorSettings.IsLogEnable();
+    bool separate = EmulatorSettings.IsLogSeparate();
+    QString config_path;
+    Common::FS::PathToQString(config_path,
+                              Common::FS::GetUserPath(Common::FS::PathType::CustomConfigs) /
+                                  (serial + ".json"));
+    QFile config(config_path);
+    if (config.open(QIODevice::ReadOnly)) {
+        const auto log = QJsonDocument::fromJson(config.readAll()).object().value("Log").toObject();
+        if (const auto value = log.value("enable"); value.isBool()) {
+            enabled = value.toBool();
+        }
+        if (const auto value = log.value("separate"); value.isBool()) {
+            separate = value.toBool();
+        }
+    }
+    return {enabled, Common::FS::GetUserPath(Common::FS::PathType::LogDir) /
+                         (separate ? serial + ".log" : "shad_log.txt")};
+}
+
+} // namespace
 
 void GuiContextMenus::ShowInFileManager(const std::filesystem::path& path, QWidget* parent) {
     QString file_path;
@@ -263,8 +298,8 @@ int GuiContextMenus::RequestGameMenu(const QPoint& pos, QVector<GameInfo>& m_gam
 
     QList<QAction*> deleteSaveActionList;
     for (int i = 0; const auto& user : activeUsers) {
-        QString savelabel =
-            "User " + QString::number(i + 1) + ": " + QString::fromStdString(user.user_name);
+        QString savelabel = tr("User") + " " + QString::number(i + 1) + ": " +
+                            QString::fromStdString(user.user_name);
         QAction* action = new QAction(savelabel);
         deleteSaveDataMenu->addAction(action);
         deleteSaveActionList.append(action);
@@ -284,6 +319,8 @@ int GuiContextMenus::RequestGameMenu(const QPoint& pos, QVector<GameInfo>& m_gam
 
     menu.addMenu(compatibilityMenu);
 
+    // Only the list view fills in the compatibility data, so look it up for the grid view too
+    m_games[itemID].compatibility = m_compat_info->GetCompatibilityInfo(m_games[itemID].serial);
     bool const compat_entry_exists =
         m_games[itemID].compatibility.status != CompatibilityStatus::Unknown;
 
@@ -556,15 +593,12 @@ int GuiContextMenus::RequestGameMenu(const QPoint& pos, QVector<GameInfo>& m_gam
     if (selected == openLogFolder) {
         QString logPath;
         Common::FS::PathToQString(logPath, Common::FS::GetUserPath(Common::FS::PathType::LogDir));
-        if (!EmulatorSettings.IsLogEnable()) {
+        const auto log_settings = GetGameLogSettings(m_games[itemID].serial);
+        if (!log_settings.enabled) {
             QDesktopServices::openUrl(QUrl::fromLocalFile(logPath));
         } else {
-            QString fileName = QString::fromStdString(EmulatorSettings.IsLogSeparate()
-                                                          ? m_games[itemID].serial + ".log"
-                                                          : "shad_log.txt");
-            QString filePath = logPath + "/" + fileName;
-            if (QFile::exists(filePath)) {
-                ShowInFileManager(Common::FS::PathFromQString(filePath), widget);
+            if (std::filesystem::exists(log_settings.file)) {
+                ShowInFileManager(log_settings.file, widget);
             } else {
                 QMessageBox msgBox;
                 msgBox.setIcon(QMessageBox::Information);
@@ -885,9 +919,7 @@ int GuiContextMenus::RequestGameMenu(const QPoint& pos, QVector<GameInfo>& m_gam
             }
             Common::FS::PathToQString(game_update_path, update_root);
         }
-        Common::FS::PathToQString(
-            dlc_path, EmulatorSettings.GetAddonInstallDir() /
-                          Common::FS::PathFromQString(folder_path).parent_path().filename());
+        Common::FS::PathToQString(dlc_path, dlc_root);
         Common::FS::PathToQString(trophy_data_path,
                                   Common::FS::GetUserPath(Common::FS::PathType::MetaDataDir) /
                                       m_games[itemID].serial / "TrophyFiles");
@@ -942,10 +974,6 @@ int GuiContextMenus::RequestGameMenu(const QPoint& pos, QVector<GameInfo>& m_gam
                     tr("This game does not have any saved Shader Cache to delete!"));
                 error = true;
             } else {
-                if (has_dir)
-                    std::filesystem::remove_all(dir_path);
-                if (has_zip)
-                    std::filesystem::remove(zip_path);
                 folder_path = shader_cache_path;
                 message_type = tr("Shader Cache");
             }
@@ -960,6 +988,10 @@ int GuiContextMenus::RequestGameMenu(const QPoint& pos, QVector<GameInfo>& m_gam
                 QMessageBox::Yes | QMessageBox::No);
             if (reply == QMessageBox::Yes) {
                 const auto target = Common::FS::PathFromQString(folder_path);
+                if (selected == deleteShaderCache) {
+                    std::error_code ec;
+                    std::filesystem::remove(Common::FS::PathFromQString(shader_cache_zip_path), ec);
+                }
                 if (Core::FileSys::IsZArchiveFile(target)) {
                     std::error_code ec;
                     std::filesystem::remove(target, ec);
@@ -988,9 +1020,7 @@ int GuiContextMenus::RequestGameMenu(const QPoint& pos, QVector<GameInfo>& m_gam
     }
 
     if (selected == submitCompatibilityReport) {
-        std::filesystem::path log_file_path =
-            (Common::FS::GetUserPath(Common::FS::PathType::LogDir) /
-             (EmulatorSettings.IsLogSeparate() ? m_games[itemID].serial + ".log" : "shad_log.txt"));
+        const std::filesystem::path log_file_path = GetGameLogSettings(m_games[itemID].serial).file;
         bool is_valid_file = LogAnalyzer::ProcessFile(log_file_path);
         std::optional<std::string> report_result = std::nullopt;
         if (is_valid_file) {

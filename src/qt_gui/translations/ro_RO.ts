@@ -1380,56 +1380,56 @@ Acest joc are un dosar separat pentru actualizare/patch. Va fi arhivat doar jocu
     <message>
       <source>Unable to open the file manager for:
 %1</source>
-      <translation type="unfinished">Unable to open the file manager for:
+      <translation>Nu se poate deschide managerul de fișiere pentru:
 %1</translation>
     </message>
     <message>
       <source>Open Path...</source>
-      <translation type="unfinished">Open Path...</translation>
+      <translation>Deschide locația...</translation>
     </message>
     <message>
       <source>Open Game Path</source>
-      <translation type="unfinished">Open Game Path</translation>
+      <translation>Deschide locația jocului</translation>
     </message>
     <message>
       <source>Open Update Path</source>
-      <translation type="unfinished">Open Update Path</translation>
+      <translation>Deschide locația actualizării</translation>
     </message>
     <message>
       <source>Open Mods Path</source>
-      <translation type="unfinished">Open Mods Path</translation>
+      <translation>Deschide locația modurilor</translation>
     </message>
     <message>
       <source>Open DLC Path</source>
-      <translation type="unfinished">Open DLC Path</translation>
+      <translation>Deschide locația DLC</translation>
     </message>
     <message>
       <source>Open Save Data Path</source>
-      <translation type="unfinished">Open Save Data Path</translation>
+      <translation>Deschide locația datelor salvate</translation>
     </message>
     <message>
       <source>Open Log Path</source>
-      <translation type="unfinished">Open Log Path</translation>
+      <translation>Deschide locația jurnalului</translation>
     </message>
     <message>
       <source>This game has no game path to open!</source>
-      <translation type="unfinished">This game has no game path to open!</translation>
+      <translation>Nu există un dosar al jocului de deschis!</translation>
     </message>
     <message>
       <source>This game has no update path to open!</source>
-      <translation type="unfinished">This game has no update path to open!</translation>
+      <translation>Nu există un dosar de actualizare de deschis!</translation>
     </message>
     <message>
       <source>This game has no mods path to open!</source>
-      <translation type="unfinished">This game has no mods path to open!</translation>
+      <translation>Nu există un dosar de moduri de deschis!</translation>
     </message>
     <message>
       <source>This game has no DLC path to open!</source>
-      <translation type="unfinished">This game has no DLC path to open!</translation>
+      <translation>Nu există un dosar DLC de deschis!</translation>
     </message>
     <message>
       <source>This game has no save path to open!</source>
-      <translation type="unfinished">This game has no save path to open!</translation>
+      <translation>Nu există un dosar de date salvate de deschis!</translation>
     </message>
   </context>
   <context>
@@ -1817,6 +1817,21 @@ Acest joc are un dosar separat pentru actualizare/patch. Va fi arhivat doar jocu
     </message>
   </context>
   <context>
+    <name>LogFileViewer</name>
+    <message>
+      <source>Auto-scroll</source>
+      <translation type="unfinished">Auto-scroll</translation>
+    </message>
+    <message>
+      <source>Open Log File</source>
+      <translation type="unfinished">Open Log File</translation>
+    </message>
+    <message>
+      <source>Could not open the log file.</source>
+      <translation type="unfinished">Could not open the log file.</translation>
+    </message>
+  </context>
+  <context>
     <name>LogPresetsDialog</name>
     <message>
       <source>Log Filter Presets</source>
@@ -2062,10 +2077,6 @@ Acest joc are un dosar separat pentru actualizare/patch. Va fi arhivat doar jocu
       <translation>Jocul rulează deja!</translation>
     </message>
     <message>
-      <source>shadPS4</source>
-      <translation>shadPS4</translation>
-    </message>
-    <message>
       <source>Play</source>
       <translation>Joacă</translation>
     </message>
@@ -2158,10 +2169,6 @@ Selectați o versiune a emulatorului din panoul din dreapta.</translation>
       <translation>Gestionează dispozitivul Dimensions Toypad</translation>
     </message>
     <message>
-      <source>Game Log</source>
-      <translation>Jurnalul jocului</translation>
-    </message>
-    <message>
       <source>Show Game Log</source>
       <translation>Afișează jurnalul jocului</translation>
     </message>
@@ -2191,21 +2198,21 @@ Instalați Rosetta 2 din Terminal cu „softwareupdate --install-rosetta”.</tr
     </message>
     <message>
       <source>Patches directory does not exist.</source>
-      <translation type="unfinished">Patches directory does not exist.</translation>
+      <translation>Dosarul patch-urilor nu există.</translation>
     </message>
     <message>
       <source>Update files.json</source>
-      <translation type="unfinished">Update files.json</translation>
+      <translation>Actualizează files.json</translation>
     </message>
     <message>
       <source>Processing complete.
 Folders processed: %1</source>
-      <translation type="unfinished">Processing complete.
-Folders processed: %1</translation>
+      <translation>Procesare finalizată.
+Dosare procesate: %1</translation>
     </message>
     <message>
       <source>Update files.json (Patches)</source>
-      <translation type="unfinished">Update files.json (Patches)</translation>
+      <translation>Actualizează files.json (patch-uri)</translation>
     </message>
   </context>
   <context>
@@ -2225,6 +2232,10 @@ Folders processed: %1</translation>
     <message>
       <source>Incorrect recovery key. Please try again.</source>
       <translation>Cheie de recuperare incorectă. Încercați din nou.</translation>
+    </message>
+    <message>
+      <source> [line truncated; see log file]</source>
+      <translation type="unfinished"> [line truncated; see log file]</translation>
     </message>
   </context>
   <context>
@@ -3163,19 +3174,27 @@ Folders processed: %1</translation>
     </message>
     <message>
       <source>PS4 Fonts Path</source>
-      <translation type="unfinished">PS4 Fonts Path</translation>
+      <translation>Calea către fonturile PS4</translation>
     </message>
     <message>
       <source>Select the fonts folder</source>
-      <translation type="unfinished">Select the fonts folder</translation>
+      <translation>Selectează dosarul cu fonturi</translation>
     </message>
     <message>
       <source>PS4 Fonts Path:\nThe folder where PS4 system fonts are loaded from.</source>
-      <translation type="unfinished">PS4 Fonts Path:\nThe folder where PS4 system fonts are loaded from.</translation>
+      <translation>Calea către fonturile PS4:\nDosarul din care sunt încărcate fonturile de sistem PS4.</translation>
     </message>
     <message>
       <source>Browse:\nBrowse for a folder to set as the fonts path.</source>
-      <translation type="unfinished">Browse:\nBrowse for a folder to set as the fonts path.</translation>
+      <translation>Răsfoiește:\nAlege un dosar care să fie folosit drept locație a fonturilor.</translation>
+    </message>
+    <message>
+      <source>Enable Shader Patches</source>
+      <translation type="unfinished">Enable Shader Patches</translation>
+    </message>
+    <message>
+      <source>Enable Shader Patches:\nLoads replacement shaders (.spv) from the shader/patch folder of the user folder instead of the translated ones. Some game patches need this.</source>
+      <translation type="unfinished">Enable Shader Patches:\nLoads replacement shaders (.spv) from the shader/patch folder of the user folder instead of the translated ones. Some game patches need this.</translation>
     </message>
   </context>
   <context>

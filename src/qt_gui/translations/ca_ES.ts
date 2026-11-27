@@ -1380,56 +1380,56 @@ Aquest joc té una carpeta separada d'actualitzacions/correccions. Només el joc
     <message>
       <source>Unable to open the file manager for:
 %1</source>
-      <translation type="unfinished">Unable to open the file manager for:
+      <translation>No és possible obrir l'administrador de fitxer per:
 %1</translation>
     </message>
     <message>
       <source>Open Path...</source>
-      <translation type="unfinished">Open Path...</translation>
+      <translation>Obre la ruta...</translation>
     </message>
     <message>
       <source>Open Game Path</source>
-      <translation type="unfinished">Open Game Path</translation>
+      <translation>Obre la carpeta de jocs</translation>
     </message>
     <message>
       <source>Open Update Path</source>
-      <translation type="unfinished">Open Update Path</translation>
+      <translation>Obre la carpeta d'actualitzacions</translation>
     </message>
     <message>
       <source>Open Mods Path</source>
-      <translation type="unfinished">Open Mods Path</translation>
+      <translation>Obre la carpeta de mods</translation>
     </message>
     <message>
       <source>Open DLC Path</source>
-      <translation type="unfinished">Open DLC Path</translation>
+      <translation>Obre la carpeta DLC</translation>
     </message>
     <message>
       <source>Open Save Data Path</source>
-      <translation type="unfinished">Open Save Data Path</translation>
+      <translation>Obre la carpeta de dades desades</translation>
     </message>
     <message>
       <source>Open Log Path</source>
-      <translation type="unfinished">Open Log Path</translation>
+      <translation>Obre la carpeta de registre</translation>
     </message>
     <message>
       <source>This game has no game path to open!</source>
-      <translation type="unfinished">This game has no game path to open!</translation>
+      <translation>Aquest joc no té una carpeta de joc per obrir!</translation>
     </message>
     <message>
       <source>This game has no update path to open!</source>
-      <translation type="unfinished">This game has no update path to open!</translation>
+      <translation>Aquest joc no té una carpeta d'actualitzacions per obrir!</translation>
     </message>
     <message>
       <source>This game has no mods path to open!</source>
-      <translation type="unfinished">This game has no mods path to open!</translation>
+      <translation>Aquest joc no té una carpeta de mods per obrir!</translation>
     </message>
     <message>
       <source>This game has no DLC path to open!</source>
-      <translation type="unfinished">This game has no DLC path to open!</translation>
+      <translation>Aquest joc no té una carpeta DLC per obrir!</translation>
     </message>
     <message>
       <source>This game has no save path to open!</source>
-      <translation type="unfinished">This game has no save path to open!</translation>
+      <translation>Aquest joc no té una carpeta de desats per obrir!</translation>
     </message>
   </context>
   <context>
@@ -1817,6 +1817,21 @@ Aquest joc té una carpeta separada d'actualitzacions/correccions. Només el joc
     </message>
   </context>
   <context>
+    <name>LogFileViewer</name>
+    <message>
+      <source>Auto-scroll</source>
+      <translation>Desplaçament automàtic</translation>
+    </message>
+    <message>
+      <source>Open Log File</source>
+      <translation>Obre e fitxer de registre</translation>
+    </message>
+    <message>
+      <source>Could not open the log file.</source>
+      <translation>No s'ha pogut obrir el fitxer de registre.</translation>
+    </message>
+  </context>
+  <context>
     <name>LogPresetsDialog</name>
     <message>
       <source>Log Filter Presets</source>
@@ -2062,10 +2077,6 @@ Aquest joc té una carpeta separada d'actualitzacions/correccions. Només el joc
       <translation>El joc ja està en funcionament!</translation>
     </message>
     <message>
-      <source>shadPS4</source>
-      <translation>shadPS4</translation>
-    </message>
-    <message>
       <source>Play</source>
       <translation>Reprodueix</translation>
     </message>
@@ -2158,10 +2169,6 @@ Selecciona una versió del panell dret.</translation>
       <translation>Administrador del Toypad de Dimensions</translation>
     </message>
     <message>
-      <source>Game Log</source>
-      <translation>Registre de jocs</translation>
-    </message>
-    <message>
       <source>Show Game Log</source>
       <translation>Registre de la llista de jocs</translation>
     </message>
@@ -2191,21 +2198,21 @@ Instal·la el programari Rosetta 2, si us plau, des del Terminal fent servir &ap
     </message>
     <message>
       <source>Patches directory does not exist.</source>
-      <translation type="unfinished">Patches directory does not exist.</translation>
+      <translation>No existeix la carpeta de Correccions.</translation>
     </message>
     <message>
       <source>Update files.json</source>
-      <translation type="unfinished">Update files.json</translation>
+      <translation>Actualitza files.json</translation>
     </message>
     <message>
       <source>Processing complete.
 Folders processed: %1</source>
-      <translation type="unfinished">Processing complete.
-Folders processed: %1</translation>
+      <translation>Procés complet.
+Carpetes processades: %1</translation>
     </message>
     <message>
       <source>Update files.json (Patches)</source>
-      <translation type="unfinished">Update files.json (Patches)</translation>
+      <translation>Actualitza files.json (Correccions)</translation>
     </message>
   </context>
   <context>
@@ -2225,6 +2232,10 @@ Folders processed: %1</translation>
     <message>
       <source>Incorrect recovery key. Please try again.</source>
       <translation>La clau de recuperació no és correcte. Torneu-ho a provar.</translation>
+    </message>
+    <message>
+      <source> [line truncated; see log file]</source>
+      <translation> [línia truncada; mira el fitxer de registre]</translation>
     </message>
   </context>
   <context>
@@ -3163,19 +3174,27 @@ Folders processed: %1</translation>
     </message>
     <message>
       <source>PS4 Fonts Path</source>
-      <translation type="unfinished">PS4 Fonts Path</translation>
+      <translation>Carpeta de fonts de PS4</translation>
     </message>
     <message>
       <source>Select the fonts folder</source>
-      <translation type="unfinished">Select the fonts folder</translation>
+      <translation>Selecciona la carpeta de fonts</translation>
     </message>
     <message>
       <source>PS4 Fonts Path:\nThe folder where PS4 system fonts are loaded from.</source>
-      <translation type="unfinished">PS4 Fonts Path:\nThe folder where PS4 system fonts are loaded from.</translation>
+      <translation>Carpeta de fonts de PS4:\nLa carpeta des d'on es carreguen les fonts del sistema de PS4.</translation>
     </message>
     <message>
       <source>Browse:\nBrowse for a folder to set as the fonts path.</source>
-      <translation type="unfinished">Browse:\nBrowse for a folder to set as the fonts path.</translation>
+      <translation>Cerca:\nCerca per una carpeta per escollir-la com a carpeta de fonts.</translation>
+    </message>
+    <message>
+      <source>Enable Shader Patches</source>
+      <translation>Activa les correccions de shaders</translation>
+    </message>
+    <message>
+      <source>Enable Shader Patches:\nLoads replacement shaders (.spv) from the shader/patch folder of the user folder instead of the translated ones. Some game patches need this.</source>
+      <translation>Habilita els pedaços d'ombra:\nCarrega els ombrejats de substitució (.spv) des de la carpeta d'ombres/pedaços de la carpeta de l'usuari en lloc dels traduïts. Alguns pedaços del joc ho necessiten.</translation>
     </message>
   </context>
   <context>

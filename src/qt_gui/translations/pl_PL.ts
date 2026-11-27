@@ -1385,19 +1385,19 @@ Ta gra posiada oddzielny folder aktualizacji/łatki. Tylko podstawowa wersja gry
     </message>
     <message>
       <source>Open Path...</source>
-      <translation type="unfinished">Open Path...</translation>
+      <translation>Otwórz ścieżkę...</translation>
     </message>
     <message>
       <source>Open Game Path</source>
-      <translation type="unfinished">Open Game Path</translation>
+      <translation>Otwórz ścieżkę gry</translation>
     </message>
     <message>
       <source>Open Update Path</source>
-      <translation type="unfinished">Open Update Path</translation>
+      <translation>Otwórz ścieżkę aktualizacji</translation>
     </message>
     <message>
       <source>Open Mods Path</source>
-      <translation type="unfinished">Open Mods Path</translation>
+      <translation>Otwórz ścieżkę modów</translation>
     </message>
     <message>
       <source>Open DLC Path</source>
@@ -1405,11 +1405,11 @@ Ta gra posiada oddzielny folder aktualizacji/łatki. Tylko podstawowa wersja gry
     </message>
     <message>
       <source>Open Save Data Path</source>
-      <translation type="unfinished">Open Save Data Path</translation>
+      <translation>Otwórz scieżkę zapisanych danych</translation>
     </message>
     <message>
       <source>Open Log Path</source>
-      <translation type="unfinished">Open Log Path</translation>
+      <translation>Otwórz ścieżkę plików dziennika</translation>
     </message>
     <message>
       <source>This game has no game path to open!</source>
@@ -1817,6 +1817,21 @@ Ta gra posiada oddzielny folder aktualizacji/łatki. Tylko podstawowa wersja gry
     </message>
   </context>
   <context>
+    <name>LogFileViewer</name>
+    <message>
+      <source>Auto-scroll</source>
+      <translation type="unfinished">Auto-scroll</translation>
+    </message>
+    <message>
+      <source>Open Log File</source>
+      <translation type="unfinished">Open Log File</translation>
+    </message>
+    <message>
+      <source>Could not open the log file.</source>
+      <translation type="unfinished">Could not open the log file.</translation>
+    </message>
+  </context>
+  <context>
     <name>LogPresetsDialog</name>
     <message>
       <source>Log Filter Presets</source>
@@ -2062,10 +2077,6 @@ Ta gra posiada oddzielny folder aktualizacji/łatki. Tylko podstawowa wersja gry
       <translation>Gra jest już uruchomiona!</translation>
     </message>
     <message>
-      <source>shadPS4</source>
-      <translation>shadPS4</translation>
-    </message>
-    <message>
       <source>Play</source>
       <translation>Graj</translation>
     </message>
@@ -2158,10 +2169,6 @@ Wybierz wersję emulatora z prawego panelu.</translation>
       <translation>Zarządzaj panelem Dimensions Toypad</translation>
     </message>
     <message>
-      <source>Game Log</source>
-      <translation>Dziennik zdarzeń gry</translation>
-    </message>
-    <message>
       <source>Show Game Log</source>
       <translation>Pokaż dziennik zdarzeń gier</translation>
     </message>
@@ -2225,6 +2232,10 @@ Folders processed: %1</translation>
     <message>
       <source>Incorrect recovery key. Please try again.</source>
       <translation>Nieprawidłowy klucz odzyskiwania. Spróbuj ponownie.</translation>
+    </message>
+    <message>
+      <source> [line truncated; see log file]</source>
+      <translation type="unfinished"> [line truncated; see log file]</translation>
     </message>
   </context>
   <context>
@@ -3176,6 +3187,14 @@ Folders processed: %1</translation>
     <message>
       <source>Browse:\nBrowse for a folder to set as the fonts path.</source>
       <translation type="unfinished">Browse:\nBrowse for a folder to set as the fonts path.</translation>
+    </message>
+    <message>
+      <source>Enable Shader Patches</source>
+      <translation type="unfinished">Enable Shader Patches</translation>
+    </message>
+    <message>
+      <source>Enable Shader Patches:\nLoads replacement shaders (.spv) from the shader/patch folder of the user folder instead of the translated ones. Some game patches need this.</source>
+      <translation type="unfinished">Enable Shader Patches:\nLoads replacement shaders (.spv) from the shader/patch folder of the user folder instead of the translated ones. Some game patches need this.</translation>
     </message>
   </context>
   <context>

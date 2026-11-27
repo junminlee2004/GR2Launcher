@@ -26,7 +26,8 @@
     </message>
     <message>
       <source>Cheats/Patches are experimental.\nUse with caution.\n\nDownload cheats individually by selecting the repository and clicking the download button.\nIn the Patches tab, you can download all patches at once, choose which ones you want to use, and save your selection.\n\nSince we do not develop the Cheats/Patches,\nplease report issues to the cheat author.\n\nCreated a new cheat? Visit:\n</source>
-      <translation>Cheats/Patches são experimentais.\nUse com caução.\n\nTransfira os cheats individualmente selecionando o repositório e clicando no botão de transferência.\nNa aba Patches, poderá transferir todos os Patches de uma vez, escolher o qual deseja usar e guardar as suas definições.\n\nComo nós não desenvolvemos os Cheats/Patches,\npor favor, reporte os problemas relacionados com o cheat ao autor deste.\n\nCriou um novo cheat? Visite:\n</translation>
+      <translation>Batotas/Correções são experimentais.\nUse-as com cuidado.\n\nTransfira as batotas individualmente ao selecionar o repositório e clicar no botão de transferência.\nNo separador Correções, poderá transferir todas as correções de uma só vez, escolher qual deseja usar e guardar as suas definições.\n\nComo nós não programamos as Batotas/Correções,\npor favor, reporte os problemas relacionados ao autor das batotas.\n\nCriou uma batota?
+Visite:\n</translation>
     </message>
     <message>
       <source>No Image Available</source>
@@ -1379,56 +1380,56 @@ Este jogo tem uma atualização/pasta de correções separada. Apenas o jogo bas
     <message>
       <source>Unable to open the file manager for:
 %1</source>
-      <translation type="unfinished">Unable to open the file manager for:
+      <translation>Não foi possível abrir o gestor de ficheiros para:
 %1</translation>
     </message>
     <message>
       <source>Open Path...</source>
-      <translation type="unfinished">Open Path...</translation>
+      <translation>Abrir Diretório...</translation>
     </message>
     <message>
       <source>Open Game Path</source>
-      <translation type="unfinished">Open Game Path</translation>
+      <translation>Abrir Diretório do Jogo</translation>
     </message>
     <message>
       <source>Open Update Path</source>
-      <translation type="unfinished">Open Update Path</translation>
+      <translation>Abrir Diretório da Atualização</translation>
     </message>
     <message>
       <source>Open Mods Path</source>
-      <translation type="unfinished">Open Mods Path</translation>
+      <translation>Abrir Diretório das Modificações</translation>
     </message>
     <message>
       <source>Open DLC Path</source>
-      <translation type="unfinished">Open DLC Path</translation>
+      <translation>Abrir Diretório dos DLCs</translation>
     </message>
     <message>
       <source>Open Save Data Path</source>
-      <translation type="unfinished">Open Save Data Path</translation>
+      <translation>Abrir Diretório dos Dados Guardados</translation>
     </message>
     <message>
       <source>Open Log Path</source>
-      <translation type="unfinished">Open Log Path</translation>
+      <translation>Abrir Diretório do Registo</translation>
     </message>
     <message>
       <source>This game has no game path to open!</source>
-      <translation type="unfinished">This game has no game path to open!</translation>
+      <translation>Este jogo não tem um diretório de jogo para abrir!</translation>
     </message>
     <message>
       <source>This game has no update path to open!</source>
-      <translation type="unfinished">This game has no update path to open!</translation>
+      <translation>Este jogo não tem um diretório de atualização para abrir!</translation>
     </message>
     <message>
       <source>This game has no mods path to open!</source>
-      <translation type="unfinished">This game has no mods path to open!</translation>
+      <translation>Este jogo não tem um diretório de modificações para abrir!</translation>
     </message>
     <message>
       <source>This game has no DLC path to open!</source>
-      <translation type="unfinished">This game has no DLC path to open!</translation>
+      <translation>Este jogo não tem um diretório de DLCs para abrir!</translation>
     </message>
     <message>
       <source>This game has no save path to open!</source>
-      <translation type="unfinished">This game has no save path to open!</translation>
+      <translation>Este jogo não tem um diretório de dados guardados para abrir!</translation>
     </message>
   </context>
   <context>
@@ -1816,6 +1817,21 @@ Este jogo tem uma atualização/pasta de correções separada. Apenas o jogo bas
     </message>
   </context>
   <context>
+    <name>LogFileViewer</name>
+    <message>
+      <source>Auto-scroll</source>
+      <translation>Autodeslocamento</translation>
+    </message>
+    <message>
+      <source>Open Log File</source>
+      <translation>Abrir Ficheiro de Registo</translation>
+    </message>
+    <message>
+      <source>Could not open the log file.</source>
+      <translation>Não foi possível abrir o ficheiro de registo.</translation>
+    </message>
+  </context>
+  <context>
     <name>LogPresetsDialog</name>
     <message>
       <source>Log Filter Presets</source>
@@ -2061,10 +2077,6 @@ Este jogo tem uma atualização/pasta de correções separada. Apenas o jogo bas
       <translation>O jogo já está a ser executado!</translation>
     </message>
     <message>
-      <source>shadPS4</source>
-      <translation>shadPS4</translation>
-    </message>
-    <message>
       <source>Play</source>
       <translation>Reproduzir</translation>
     </message>
@@ -2157,10 +2169,6 @@ Selecione uma versão do emulador no painel direito.</translation>
       <translation>Gerir Toypad do Dimensions</translation>
     </message>
     <message>
-      <source>Game Log</source>
-      <translation>Registo de Jogo</translation>
-    </message>
-    <message>
       <source>Show Game Log</source>
       <translation>Mostrar Registo de Jogo</translation>
     </message>
@@ -2190,21 +2198,21 @@ Por favor, instale a aplicação Rosetta 2 a partir do Terminal com o comando &a
     </message>
     <message>
       <source>Patches directory does not exist.</source>
-      <translation type="unfinished">Patches directory does not exist.</translation>
+      <translation>O diretório das correções não existe.</translation>
     </message>
     <message>
       <source>Update files.json</source>
-      <translation type="unfinished">Update files.json</translation>
+      <translation>Atualizar files.json</translation>
     </message>
     <message>
       <source>Processing complete.
 Folders processed: %1</source>
-      <translation type="unfinished">Processing complete.
-Folders processed: %1</translation>
+      <translation>Processamento concluído.
+Pastas processadas: %1</translation>
     </message>
     <message>
       <source>Update files.json (Patches)</source>
-      <translation type="unfinished">Update files.json (Patches)</translation>
+      <translation>Atualizar files.json (Correções)</translation>
     </message>
   </context>
   <context>
@@ -2224,6 +2232,10 @@ Folders processed: %1</translation>
     <message>
       <source>Incorrect recovery key. Please try again.</source>
       <translation>Chave de recuperação incorreta. Por favor, tente novamente.</translation>
+    </message>
+    <message>
+      <source> [line truncated; see log file]</source>
+      <translation> [linha truncada; veja o ficheiro de registo]</translation>
     </message>
   </context>
   <context>
@@ -3164,19 +3176,27 @@ Atualmente provoca instabilidade numa abundância de jogos testados.</translatio
     </message>
     <message>
       <source>PS4 Fonts Path</source>
-      <translation type="unfinished">PS4 Fonts Path</translation>
+      <translation>Diretório das Fontes da PS4</translation>
     </message>
     <message>
       <source>Select the fonts folder</source>
-      <translation type="unfinished">Select the fonts folder</translation>
+      <translation>Selecione a pasta das fontes</translation>
     </message>
     <message>
       <source>PS4 Fonts Path:\nThe folder where PS4 system fonts are loaded from.</source>
-      <translation type="unfinished">PS4 Fonts Path:\nThe folder where PS4 system fonts are loaded from.</translation>
+      <translation>Diretório das Fontes da PS4:\nA pasta de onde as fontes de sistema da PS4 são carregadas.</translation>
     </message>
     <message>
       <source>Browse:\nBrowse for a folder to set as the fonts path.</source>
-      <translation type="unfinished">Browse:\nBrowse for a folder to set as the fonts path.</translation>
+      <translation>Procurar:\nProcure por uma pasta para definir como o diretório das fontes.</translation>
+    </message>
+    <message>
+      <source>Enable Shader Patches</source>
+      <translation>Ativar Correções de Sombreadores</translation>
+    </message>
+    <message>
+      <source>Enable Shader Patches:\nLoads replacement shaders (.spv) from the shader/patch folder of the user folder instead of the translated ones. Some game patches need this.</source>
+      <translation>Ativar Correções de Sombreadores:\nLê sobreadores de substituição (.spv) a partir da pasta de sombreadores/correções do utilizador invés dos traduzidos. Algumas correções de jogos precisam disto.</translation>
     </message>
   </context>
   <context>
