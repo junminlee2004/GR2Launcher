@@ -935,10 +935,10 @@ void SettingsDialog::LoadValuesFromConfig() {
                                  QStringLiteral(" ms"));
 
     // User tab
-    ui->disableTrophycheckBox->setChecked(EmulatorSettings.IsTrophyPopupDisabled());
-    ui->popUpDurationSpinBox->setValue(EmulatorSettings.GetTrophyNotificationDuration());
+    ui->disableTrophycheckBox->setChecked(EmulatorSettings.IsNotificationPopupDisabled());
+    ui->popUpDurationSpinBox->setValue(EmulatorSettings.GetNotificationDuration());
 
-    std::string sideTrophy = EmulatorSettings.GetTrophyNotificationSide();
+    std::string sideTrophy = EmulatorSettings.GetNotificationSide();
     QString side = QString::fromStdString(sideTrophy);
     ui->radioButton_Left->setChecked(side == "left");
     ui->radioButton_Right->setChecked(side == "right");
@@ -1447,17 +1447,18 @@ void SettingsDialog::UpdateSettings(bool is_specific) {
     EmulatorSettings.SetPipelineSyncBudgetMs(ui->syncBudgetSlider->value(), is_specific);
 
     // User tab
-    EmulatorSettings.SetTrophyPopupDisabled(ui->disableTrophycheckBox->isChecked(), is_specific);
-    EmulatorSettings.SetTrophyNotificationDuration(ui->popUpDurationSpinBox->value(), is_specific);
+    EmulatorSettings.SetNotificationPopupDisabled(ui->disableTrophycheckBox->isChecked(),
+                                                  is_specific);
+    EmulatorSettings.SetNotificationDuration(ui->popUpDurationSpinBox->value(), is_specific);
 
     if (ui->radioButton_Top->isChecked()) {
-        EmulatorSettings.SetTrophyNotificationSide("top", is_specific);
+        EmulatorSettings.SetNotificationSide("top", is_specific);
     } else if (ui->radioButton_Left->isChecked()) {
-        EmulatorSettings.SetTrophyNotificationSide("left", is_specific);
+        EmulatorSettings.SetNotificationSide("left", is_specific);
     } else if (ui->radioButton_Right->isChecked()) {
-        EmulatorSettings.SetTrophyNotificationSide("right", is_specific);
+        EmulatorSettings.SetNotificationSide("right", is_specific);
     } else if (ui->radioButton_Bottom->isChecked()) {
-        EmulatorSettings.SetTrophyNotificationSide("bottom", is_specific);
+        EmulatorSettings.SetNotificationSide("bottom", is_specific);
     }
 
     // Input tab
