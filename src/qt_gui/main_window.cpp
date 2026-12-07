@@ -56,6 +56,7 @@ MainWindow::MainWindow(QWidget* parent, bool log_to_terminal)
     m_gui_settings = std::make_shared<gui_settings>();
     ui->toggleLabelsAct->setChecked(
         m_gui_settings->GetValue(gui::mw_showLabelsUnderIcons).toBool());
+    ui->toggleGridSerialAct->setChecked(m_gui_settings->GetValue(gui::gg_showSerial).toBool());
 
     m_ipc_client->gameClosedFunc = [this]() { onGameClosed(); };
     m_ipc_client->restartEmulatorFunc = [this]() { RestartEmulator(); };
@@ -556,6 +557,10 @@ void MainWindow::CreateConnects() {
     connect(ui->refreshButton, &QPushButton::clicked, this, &MainWindow::ForceRefreshGameTable);
     connect(ui->showGameListAct, &QAction::triggered, this, &MainWindow::ShowGameList);
     connect(ui->toggleLabelsAct, &QAction::toggled, this, &MainWindow::toggleLabelsUnderIcons);
+    connect(ui->toggleGridSerialAct, &QAction::toggled, this, [this](bool checked) {
+        m_gui_settings->SetValue(gui::gg_showSerial, checked);
+        m_game_grid_frame->PopulateGameGrid(m_game_info->m_games, false);
+    });
     connect(ui->fullscreenButton, &QPushButton::clicked, this, &MainWindow::toggleFullscreen);
 
     connect(ui->showLogAct, &QAction::triggered, this, [this](bool state) {
@@ -1174,7 +1179,7 @@ void MainWindow::PrepareLogFile(const QString& work_dir, const QStringList& args
     m_report_log_limit = size_limit;
 }
 
-void MainWindow::StartGameWithArgs(QStringList args) {
+void MainWindow::StartGameWithArgs(QStringList args, bool apply_patches) {
     BackgroundMusicPlayer::getInstance().stopMusic();
     QString gamePath = "";
     int table_mode = m_gui_settings->GetValue(gui::gl_mode).toInt();
@@ -1218,7 +1223,7 @@ void MainWindow::StartGameWithArgs(QStringList args) {
         if (table_mode != 2) {
             PromptPackOffer::Run(this, runningGameSerial, *m_gui_settings);
         }
-        StartEmulator(path, args);
+        StartEmulator(path, args, apply_patches);
 
         UpdateToolbarButtons();
     }
@@ -1606,7 +1611,7 @@ bool MainWindow::eventFilter(QObject* obj, QEvent* event) {
     return QMainWindow::eventFilter(obj, event);
 }
 
-void MainWindow::StartEmulator(std::filesystem::path path, QStringList args) {
+void MainWindow::StartEmulator(std::filesystem::path path, QStringList args, bool apply_patches) {
     if (EmulatorState::GetInstance()->IsGameRunning()) {
         QMessageBox::critical(nullptr, tr("Run Game"), QString(tr("Game is already running!")));
         return;
@@ -1626,6 +1631,7 @@ void MainWindow::StartEmulator(std::filesystem::path path, QStringList args) {
 
     EmulatorState::GetInstance()->SetGameRunning(true);
     last_game_path = path;
+    last_game_patches = apply_patches;
 
     QString workDir = QDir::currentPath();
     PrepareLogFile(workDir, final_args);
@@ -1643,6 +1649,7 @@ void MainWindow::StartEmulatorExecutable(std::filesystem::path emuPath, QString 
 
     bool gameFound = false;
     last_game_path.clear();
+    last_game_patches = true;
     if (std::filesystem::exists(Common::FS::PathFromQString(gameArg))) {
         last_game_path = Common::FS::PathFromQString(gameArg);
         if (Core::FileSys::IsZArchiveFile(last_game_path)) {
@@ -1723,7 +1730,8 @@ void MainWindow::RunGame() {
     auto info = gameInfo.readGameInfo(dir);
     auto appVersion = info.version;
     auto gameSerial = info.serial;
-    auto patches = MemoryPatcher::readPatches(gameSerial, appVersion);
+    auto patches = last_game_patches ? MemoryPatcher::readPatches(gameSerial, appVersion)
+                                     : std::vector<MemoryPatcher::PendingPatch>{};
     for (auto patch : patches) {
         m_ipc_client->sendMemoryPatches(patch.modName, patch.address, patch.value, patch.target,
                                         patch.size, patch.maskOffset, patch.littleEndian,

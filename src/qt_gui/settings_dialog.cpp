@@ -26,6 +26,7 @@
 #include "core/emulator_state.h"
 #include "core/gr2_online.h"
 #include "core/user_settings.h"
+#include "ime_input_languages.h"
 #include "log_presets_dialog.h"
 #include "mods_page.h"
 #include "sdl_event_wrapper.h"
@@ -271,6 +272,15 @@ SettingsDialog::SettingsDialog(std::shared_ptr<gui_settings> gui_settings,
 
     InitializeEmulatorLanguages();
     LoadValuesFromConfig();
+
+    ui->imeInputLanguagesButton->setEnabled(!is_game_specific);
+    connect(ui->imeInputLanguagesButton, &QPushButton::clicked, this, [this]() {
+        const int console = languageIndexes[ui->consoleLanguageComboBox->currentIndex()];
+        if (EditImeInputLanguages(this, ime_input_languages, {1, console},
+                                  tr("Use English and the console language"))) {
+            UpdateImeInputLanguagesSummary();
+        }
+    });
 
     defaultTextEdit = tr("Point your mouse at an option to display its description.");
     ui->descriptionText->setText(defaultTextEdit);
@@ -523,6 +533,20 @@ SettingsDialog::SettingsDialog(std::shared_ptr<gui_settings> gui_settings,
                 ui->fontsPath->setText(fonts_path_string);
             }
         });
+
+        connect(ui->browse_ime_dictionaries, &QPushButton::clicked, this, [this]() {
+            QString initial_path;
+            Common::FS::PathToQString(initial_path, EmulatorSettings.GetImeDictionaryDir());
+
+            const QString ime_dictionaries_path_string = QFileDialog::getExistingDirectory(
+                this, tr("Select the IME dictionary folder"), initial_path);
+
+            const auto file_path = Common::FS::PathFromQString(ime_dictionaries_path_string);
+            if (!file_path.empty()) {
+                EmulatorSettings.SetImeDictionaryDir(file_path);
+                ui->imeDictionariesPath->setText(ime_dictionaries_path_string);
+            }
+        });
     }
 
     // LOG TAB
@@ -608,6 +632,9 @@ SettingsDialog::SettingsDialog(std::shared_ptr<gui_settings> gui_settings,
         ui->showFpsCounterCheckBox->installEventFilter(this);
         ui->discordRPCCheckbox->installEventFilter(this);
         ui->volumeSliderElement->installEventFilter(this);
+        ui->audioBackendGroupBox->installEventFilter(this);
+        ui->GenAudioGroupBox->installEventFilter(this);
+        ui->DsSpeakerGroupBox->installEventFilter(this);
 #ifdef ENABLE_UPDATER
         ui->updaterGroupBox->installEventFilter(this);
 #endif
@@ -628,6 +655,9 @@ SettingsDialog::SettingsDialog(std::shared_ptr<gui_settings> gui_settings,
         ui->shadnetPasswordLineEdit->installEventFilter(this);
 
         // Input
+        ui->imeTextInputGroupBox->installEventFilter(this);
+        ui->imeDirectInputCheckBox->installEventFilter(this);
+        ui->imeInputLanguagesButton->installEventFilter(this);
         ui->hideCursorGroupBox->installEventFilter(this);
         ui->idleTimeoutGroupBox->installEventFilter(this);
         ui->backgroundControllerCheckBox->installEventFilter(this);
@@ -645,6 +675,13 @@ SettingsDialog::SettingsDialog(std::shared_ptr<gui_settings> gui_settings,
         ui->graphicsAdapterGroupBox->installEventFilter(this);
         ui->windowSizeGroupBox->installEventFilter(this);
         ui->presentModeGroupBox->installEventFilter(this);
+        ui->displayModeGroupBox->installEventFilter(this);
+        ui->FSRGroupBox->installEventFilter(this);
+        ui->FSRCheckBox->installEventFilter(this);
+        ui->RCASCheckBox->installEventFilter(this);
+        ui->RCASAtenLabel->installEventFilter(this);
+        ui->RCASSlider->installEventFilter(this);
+        ui->RCASValue->installEventFilter(this);
         ui->heightDivider->installEventFilter(this);
         ui->nullGpuCheckBox->installEventFilter(this);
         ui->enableHDRCheckBox->installEventFilter(this);
@@ -665,6 +702,9 @@ SettingsDialog::SettingsDialog(std::shared_ptr<gui_settings> gui_settings,
         ui->fontsGroupBox->installEventFilter(this);
         ui->fontsPath->installEventFilter(this);
         ui->browse_fonts->installEventFilter(this);
+        ui->imeDictionariesGroupBox->installEventFilter(this);
+        ui->imeDictionariesPath->installEventFilter(this);
+        ui->browse_ime_dictionaries->installEventFilter(this);
         ui->homeFolderPath->installEventFilter(this);
         ui->currentDLCFolder->installEventFilter(this);
         ui->homeFolderButton->installEventFilter(this);
@@ -822,6 +862,10 @@ void SettingsDialog::LoadValuesFromConfig() {
         ui->fontsPath->setText(fonts_path_string);
 
         ui->removeFolderButton->setEnabled(!ui->gameFoldersListWidget->selectedItems().isEmpty());
+        QString ime_dictionaries_path_string;
+        Common::FS::PathToQString(ime_dictionaries_path_string,
+                                  EmulatorSettings.GetImeDictionaryDir());
+        ui->imeDictionariesPath->setText(ime_dictionaries_path_string);
 
         SyncRealTimeWidgetstoConfig();
     }
@@ -862,6 +906,10 @@ void SettingsDialog::LoadValuesFromConfig() {
     // First options is auto selection -1, so gpuId on the GUI will always have to subtract 1
     // when setting and add 1 when getting to select the correct gpu in Qt
     ui->graphicsAdapterBox->setCurrentIndex(EmulatorSettings.GetGpuId() + 1);
+
+    ime_input_languages = EmulatorSettings.GetImeInputLanguages();
+    UpdateImeInputLanguagesSummary();
+    ui->imeDirectInputCheckBox->setChecked(EmulatorSettings.IsImeDirectInput());
 
     std::string fullScreenMode =
         EmulatorSettings.IsFullScreen() ? EmulatorSettings.GetFullScreenMode() : "Windowed";
@@ -1194,6 +1242,16 @@ void SettingsDialog::updateNoteTextEdit(const QString& elementName) {
                   "Mailbox: Frames synchronize with your screen's refresh rate. New frames will replace any pending frames. Reduces latency but may skip frames if running behind.\\n"
                   "Fifo: Frames synchronize with your screen's refresh rate. New frames will be queued behind pending frames. Ensures all frames are presented but may increase latency.\\n"
                   "Immediate: Frames immediately present to your screen when ready. May result in tearing.");
+    } else if (elementName == "displayModeGroupBox") {
+        text = tr("Display Mode:\\nWindowed: Runs the game in a resizable window.\\nFullscreen: Exclusive fullscreen at the display's current video mode.\\nFullscreen (Borderless): Borderless fullscreen window at the desktop resolution.");
+    } else if (elementName == "FSRGroupBox") {
+        text = tr("FSR Settings:\\nFSR upscales the game's image to the size of the window and RCAS sharpens the result.\\nThey only have an effect while the window is larger than the game's resolution.");
+    } else if (elementName == "FSRCheckBox") {
+        text = tr("Enable FSR:\\nUpscales the game's image to the size of the window with FidelityFX Super Resolution.\\nIt is skipped when the game's resolution is already as large as the window.");
+    } else if (elementName == "RCASCheckBox") {
+        text = tr("Enable RCAS (sharpening):\\nSharpens the image after FSR upscaling.\\nIt only applies while FSR is enabled and active.");
+    } else if (elementName == "RCASAtenLabel" || elementName == "RCASSlider" || elementName == "RCASValue") {
+        text = tr("RCAS Attenuation:\\nControls how strongly RCAS sharpens, from 0 to 3. 0 is the sharpest and each +1 halves the sharpness.\\nThe default is 0.25.");
     } else if (elementName == "windowSizeGroupBox") {
         text = tr("Width/Height:\\nSets the size of the emulator window at launch, which can be resized during gameplay.\\nThis is different from the in-game resolution.");
     } else if (elementName == "heightDivider") {
@@ -1225,6 +1283,14 @@ void SettingsDialog::updateNoteTextEdit(const QString& elementName) {
         text = tr("PS4 Fonts Path:\\nThe folder where PS4 system fonts are loaded from.");
     } else if (elementName == "browse_fonts") {
         text = tr("Browse:\\nBrowse for a folder to set as the fonts path.");
+    } else if (elementName == "imeDirectInputCheckBox") {
+        text = tr("Direct Input:\nType directly using a PC keyboard. Games can disable external keyboard input.");
+    } else if (elementName == "imeTextInputGroupBox" || elementName == "imeInputLanguagesButton") {
+        text = tr("Text Input Languages:\nSelect the keyboards available for text entry. Games can restrict these languages or request a different set.");
+    } else if (elementName == "imeDictionariesGroupBox" || elementName == "imeDictionariesPath") {
+        text = tr("PS4 IME Dictionaries Path:\\nThe folder containing the console IME dictionaries. Select preinst/priv/ime/dic from your console dump.");
+    } else if (elementName == "browse_ime_dictionaries") {
+        text = tr("Browse:\\nBrowse for a folder to set as the IME dictionaries path.");
     }
 
     // DLC Folder
@@ -1266,6 +1332,12 @@ void SettingsDialog::updateNoteTextEdit(const QString& elementName) {
         text = tr("Collect Shaders:\\nYou need this enabled to edit shaders with the debug menu (Ctrl + F10).");
     } else if (elementName == "micComboBox") {
         text = tr("Microphone:\\nNone: Does not use the microphone.\\nDefault Device: Will use the default device defined in the system.\\nOr manually choose the microphone to be used from the list.");
+    } else if (elementName == "audioBackendGroupBox") {
+        text = tr("Audio Backend:\\nChooses the library used to play game audio, SDL or OpenAL.\\nThe audio device lists change with the backend.");
+    } else if (elementName == "GenAudioGroupBox") {
+        text = tr("Audio Device (general):\\nThe device the game's main audio is played on.\\nDefault Device uses the system default.");
+    } else if (elementName == "DsSpeakerGroupBox") {
+        text = tr("Audio Device (DS4 speaker):\\nThe device used for audio the game sends to the controller speaker.\\nIf it is the same device as the general one, that audio is mixed with the main audio.");
     } else if (elementName == "volumeSliderElement") {
         text = tr("Volume:\\nAdjust volume for games on a global level, range goes from 0-500% with the default being 100%.");
     } else if (elementName == "chooseHomeTabGroupBox") {
@@ -1389,6 +1461,10 @@ void SettingsDialog::UpdateSettings(bool is_specific) {
     }
 
     // Input tab
+    if (!is_specific) {
+        EmulatorSettings.SetImeInputLanguages(ime_input_languages);
+    }
+    EmulatorSettings.SetImeDirectInput(ui->imeDirectInputCheckBox->isChecked(), is_specific);
     EmulatorSettings.SetMotionControlsEnabled(ui->motionControlsCheckBox->isChecked(), is_specific);
     EmulatorSettings.SetGyroSwapYawRoll(ui->gyroSwapYawRollCheckBox->isChecked(), is_specific);
     EmulatorSettings.SetGyroInvertYaw(ui->gyroInvertYawCheckBox->isChecked(), is_specific);
@@ -1769,4 +1845,8 @@ void SettingsDialog::GetPhysicalDevices() {
     std::string gpuName = GetAppleGpuName();
     m_physical_devices.push_back(QString::fromStdString(gpuName));
 #endif
+}
+
+void SettingsDialog::UpdateImeInputLanguagesSummary() {
+    ui->imeInputLanguagesSummary->setText(ImeInputLanguagesSummary(ime_input_languages));
 }
